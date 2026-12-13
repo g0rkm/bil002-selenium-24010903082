@@ -1,0 +1,63 @@
+# Selenium + Cucumber UI testlerini GitHub Actions üzerinde headless Chrome ile çalıştırır.
+# ubuntu-latest imajında Google Chrome hazır kuruludur; uygun ChromeDriver'ı Selenium Manager indirir.
+name: Selenium UI Testleri
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ui-testleri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Kodu çek (checkout)
+        uses: actions/checkout@v4
+
+      - name: Java 17 kurulumu (Temurin) + Maven önbelleği
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Tarayıcı sürümü
+        run: google-chrome --version
+
+      - name: Cucumber senaryolarını çalıştır (headless Chrome)
+        run: mvn -B test -Dheadless=true
+
+      - name: Test özeti
+        if: always()
+        run: |
+          {
+            echo "## Selenium + Cucumber sonuçları"
+            echo
+            if ls target/surefire-reports/*.txt >/dev/null 2>&1; then
+              grep -h "Tests run" target/surefire-reports/*.txt
+            else
+              echo "Surefire raporu üretilemedi (derleme veya tarayıcı başlatma hatası olabilir)."
+            fi
+            echo
+            echo "Cucumber HTML raporu, bu çalışmanın **Artifacts** bölümünde \`cucumber-raporu\` adıyla indirilebilir."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Cucumber HTML raporunu yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-raporu
+          path: target/cucumber-reports/
+          if-no-files-found: ignore
+
+      - name: Başarısız senaryo ekran görüntülerini yükle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hata-ekran-goruntuleri
+          path: target/screenshots/
+          if-no-files-found: ignore

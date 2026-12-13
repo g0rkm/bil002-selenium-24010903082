@@ -1,5 +1,7 @@
 # BIL 002 — Kısım 2: Selenium + Cucumber ile Web Otomasyonu
 
+[![Selenium UI Testleri](https://github.com/g0rkm/bil002-selenium-24010903082/actions/workflows/ci.yml/badge.svg)](https://github.com/g0rkm/bil002-selenium-24010903082/actions/workflows/ci.yml)
+
 ## Seçilen web uygulaması
 
 [Swag Labs](https://www.saucedemo.com) sitesi, otomasyon testleri için tasarlanmış kararlı bir demo uygulamasıdır. Giriş için sitenin kendi demo hesapları kullanılır; ayrıca kayıt veya test verisi oluşturmak gerekmez. Arayüzdeki `data-test` öznitelikleri kararlı element seçicileri sağlar. Reklam ve açılır pencere bulunmadığından test akışları kesintiye uğramaz.
@@ -33,6 +35,7 @@ Son doğrulanmış çalıştırmada **22/22 senaryo geçti**.
 
 ```
 .
+├── .github/workflows/ci.yml           ← GitHub Actions (headless Chrome)
 ├── pom.xml
 ├── README.md
 ├── docs/
@@ -60,6 +63,10 @@ Tek bir senaryoyu adına göre çalıştırmak için:
 ```bash
 mvn test "-Dcucumber.filter.name=Hatalı veya eksik bilgiyle giriş reddedilir"
 ```
+
+## Sürekli entegrasyon (GitHub Actions)
+
+`.github/workflows/ci.yml`, `main` ve `develop` dallarına yapılan her push'ta ve `main` dalına açılan pull request'lerde testleri `ubuntu-latest` üzerinde headless Chrome ile çalıştırır. İş akışı Actions sekmesinden elle de başlatılabilir. Her çalışmada Cucumber HTML raporu `cucumber-raporu` artifact'ı olarak yüklenir. Bir senaryo başarısız olursa ekran görüntüleri `hata-ekran-goruntuleri` artifact'ına eklenir. Senaryo sayıları çalışmanın Summary sayfasında görünür.
 
 ## Raporlar ve ekran görüntüleri
 

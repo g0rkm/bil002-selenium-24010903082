@@ -6,6 +6,7 @@ import io.cucumber.java.Scenario;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.text.Normalizer;
 import java.util.HashMap;
 import java.util.Map;
 import org.openqa.selenium.OutputType;
@@ -77,10 +78,27 @@ public class Hooks {
         scenario.attach(png, "image/png", scenario.getName());
         try {
             Files.createDirectories(SCREENSHOT_DIR);
-            String dosyaAdi = scenario.getName().replaceAll("[^A-Za-z0-9_-]+", "_") + ".png";
-            Files.write(SCREENSHOT_DIR.resolve(dosyaAdi), png);
+            Files.write(SCREENSHOT_DIR.resolve(dosyaAdi(scenario)), png);
         } catch (IOException e) {
             scenario.log("Ekran görüntüsü diske yazılamadı: " + e.getMessage());
         }
+    }
+
+    /**
+     * Örn. "giris-L28-Hatali_veya_eksik_bilgiyle_giris_reddedilir.png".
+     * Satır numarası, Scenario Outline örnekleri aynı adı taşıdığı için dosyaların
+     * birbirinin üzerine yazılmasını önler; Türkçe karakterler ASCII karşılığına çevrilir.
+     */
+    private static String dosyaAdi(Scenario scenario) {
+        String yol = scenario.getUri().toString();
+        String feature = yol.substring(yol.lastIndexOf('/') + 1).replace(".feature", "");
+        return feature + "-L" + scenario.getLine() + "-" + asciiYap(scenario.getName()) + ".png";
+    }
+
+    private static String asciiYap(String metin) {
+        String noktasiz = metin.replace('ı', 'i').replace('İ', 'I');
+        return Normalizer.normalize(noktasiz, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .replaceAll("[^A-Za-z0-9_-]+", "_");
     }
 }

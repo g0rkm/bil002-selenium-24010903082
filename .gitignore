@@ -1,0 +1,25 @@
+### Maven ###
+target/
+
+### IDE ###
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+bin/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Log ###
+*.log
+
+### Yerel / teslim dışı ###
+.claude/
+sartname.pdf

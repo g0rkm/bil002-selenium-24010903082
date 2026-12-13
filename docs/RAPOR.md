@@ -4,7 +4,7 @@
 **Öğrenci No:** 24010903082\
 **Tarih:** 13 Aralık 2026\
 **Kısım 1 Repo URL (BankAccount):** https://github.com/g0rkm/bil002-bankaccount-24010903082\
-**Kısım 2 Repo URL (Selenium + Cucumber):** _(Kısım 2 reposu oluşturulduğunda eklenecek)_
+**Kısım 2 Repo URL (Selenium + Cucumber):** https://github.com/g0rkm/bil002-selenium-24010903082
 
 > Bu rapor BYS üzerinden teslim edilir (son tarih: **18 Aralık 2026 Cuma**). Aşağıdaki **Bölüm 1–10 Kısım 1**'i, en sondaki **Kısım 2** başlığı ise Selenium/Cucumber çalışmasını kapsar.
 
@@ -604,3 +604,33 @@ Tablo, her test tekniğinin farklı bir hata sınıfını sistematik biçimde he
 - **JMeter'de eşzamanlılık ve tutarlılık assertion'lı senaryo koşmak:** Mevcut JMeter testlerinde her sanal kullanıcı kendi hesabıyla çalıştığından, aynı hesaba eşzamanlı `deposit`/`transfer` yapıldığında bakiye tutarlılığı ile `R-1.5` benzersiz hesap numarası kuralı eşzamanlılık altında test edilmemiştir. Yeniden başlansa, aynı hesaba eşzamanlı `deposit`/`transfer` gönderip bakiye tutarlılığını ve `R-1.5` hesap numarası benzersizliğini assertion ile doğrulayan bir eşzamanlılık senaryosu koşulurdu.
 - **Her yeni hatayı bulunduğu anda canlı serviste de doğrulamak:** `H-10`, `H-11` ve `H-13` yerel testlerle bulunduktan sonra Postman klasörüne eklenip ayrıca canlıda doğrulanmıştır; her bulguyu bulunduğu anda Postman canlı doğrulama klasörüne eklemek, yerel ve canlı kanıtın birlikte ilerlemesini sağlardı.
 - **BDD doğrulamalarını tam değer üzerinden yazmak:** "Bakiye arttı" gibi gevşek kontroller yerine kuruş hassasiyetinde beklenen tam sonuç değerlerini doğrulayan adımlar yazmak, hesaplama sapmalarının gizlenmesini önlerdi.
+
+---
+
+# KISIM 2 — Selenium + Cucumber (Web Otomasyonu)
+
+> Kısım 2 reposu: https://github.com/g0rkm/bil002-selenium-24010903082
+
+## K2.1 Seçilen Uygulama
+
+_(Doldurulacak: site / uygulama, neden seçildi, test edilen akışlar — en az 2)_
+
+## K2.2 Senaryo Tablosu
+
+_(Doldurulacak: Feature dosyası · senaryo sayısı · pozitif/negatif · Scenario Outline? · kısa açıklama)_
+
+## K2.3 Page Object Model Yapısı
+
+_(Doldurulacak: page sınıfı · sorumluluğu)_
+
+## K2.4 Bekleme (Wait) Stratejisi
+
+_(Doldurulacak: WebDriverWait / ExpectedConditions nerede ve nasıl kullanıldı)_
+
+## K2.5 Karşılaşılan Sorunlar ve Çözümler
+
+_(Doldurulacak: kırılgan locator, dinamik içerik, zamanlama vb. ve çözümler)_
+
+## K2.6 Çalıştırma Sonucu
+
+_(Doldurulacak: `mvn test` çıktısı veya Cucumber HTML raporu ekran görüntüsü)_

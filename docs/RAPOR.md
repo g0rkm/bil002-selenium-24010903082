@@ -771,3 +771,19 @@ Sayfa açılışı ve geçiş doğrulamalarında bu koşullar bir arada kullanı
 `CucumberTestRunner` (`html:target/cucumber-reports/cucumber.html` eklentisi) tarafından üretilen HTML test raporu `target/cucumber-reports/cucumber.html` konumunda oluşturulmaktadır. Aşağıdaki görüntü, son tam çalıştırmanın (Selenium 4.55.0) raporuna aittir: **22** senaryonun tamamı geçmiş (%100), süre **54 saniye**, 4 feature dosyası.
 
 ![Cucumber HTML Raporu](img/k2-cucumber-rapor.png)
+
+### GitHub Actions (Sürekli Entegrasyon)
+
+Testler `.github/workflows/ci.yml` iş akışıyla (**Selenium UI Testleri**) GitHub Actions üzerinde de otomatik olarak çalıştırılmaktadır. İş akışı `main` ve `develop` dallarına yapılan her `push`'ta, `main` dalına açılan `pull_request`'lerde ve elle (`workflow_dispatch`) tetiklenebilmektedir. `ubuntu-latest` ortamındaki adımlar şunlardır:
+
+1. **Kodu çek** (`actions/checkout`).
+2. **Java 17 kur** (`actions/setup-java`, Temurin, Maven önbelleği ile).
+3. **Tarayıcı sürümünü yazdır** (`google-chrome --version`; imajda hazır kurulu olan Chrome kullanılır, ChromeDriver'ı Selenium Manager indirir).
+4. **Senaryoları çalıştır** (`mvn -B test -Dheadless=true`).
+5. **Sonuç sayılarını yaz:** Surefire sonucu çalışmanın Summary sayfasına (`GITHUB_STEP_SUMMARY`) yazılır.
+6. **Cucumber HTML raporunu yükle:** Rapor her çalışmada `cucumber-raporu` artifact'ı olarak yüklenir.
+7. **Hata ekran görüntülerini yükle:** Yalnızca bir senaryo başarısız olduğunda çalışır ve `target/screenshots/` altındaki görüntüleri `hata-ekran-goruntuleri` artifact'ı olarak yükler.
+
+`main` dalındaki `6c9c4b6` commit'i için tetiklenen **#1** numaralı çalışma **başarılı** tamamlanmıştır. İş toplam **1 dk 7 sn**, senaryoları çalıştırma adımı ise **58 sn** sürmüştür. Hiçbir senaryo başarısız olmadığı için ekran görüntüsü yükleme adımı atlanmıştır.
+
+![GitHub Actions — Selenium UI Testleri](img/k2-github-actions.png)

@@ -26,11 +26,10 @@ _TODO: En az 2 farklı sayfa/işlev._
 ├── docs/img/                         ← rapor görselleri / hata ekran görüntüleri
 └── src/test/
     ├── java/tr/edu/sakarya/bil002/selenium/
-    │   ├── pages/                    ← Page Object sınıfları
-    │   ├── stepdefs/                 ← Gherkin adım tanımları
-    │   ├── support/                  ← WebDriver yönetimi, Cucumber kancaları
+    │   ├── pages/                    ← Page Object sınıfları (BasePage, LoginPage, InventoryPage, CartPage, CheckoutPage)
+    │   ├── stepdefs/                 ← Gherkin adım tanımları (Giris, Urun, Sepet, Odeme) + Hooks
     │   └── runner/                   ← CucumberTestRunner
-    └── resources/features/           ← .feature dosyaları
+    └── resources/features/           ← .feature dosyaları (giris, urunler, sepet, odeme)
 ```
 
 ## Çalıştırma

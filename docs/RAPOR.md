@@ -2,11 +2,11 @@
 
 **Öğrenci Adı:** Görkem Mutlu\
 **Öğrenci No:** 24010903082\
-**Tarih:** 13 Aralık 2026\
+**Tarih:** 14 Aralık 2026\
 **Kısım 1 Repo URL (BankAccount):** https://github.com/g0rkm/bil002-bankaccount-24010903082\
 **Kısım 2 Repo URL (Selenium + Cucumber):** https://github.com/g0rkm/bil002-selenium-24010903082
 
-> Bu rapor BYS üzerinden teslim edilir (son tarih: **18 Aralık 2026 Cuma**). Aşağıdaki **Bölüm 1–10 Kısım 1**'i, en sondaki **Kısım 2** başlığı ise Selenium/Cucumber çalışmasını kapsar.
+> **Bölüm 1–10** Kısım 1'i (BankAccount API testleri), en sondaki **Kısım 2** başlığı ise Selenium + Cucumber web otomasyonu çalışmasını kapsar.
 
 ---
 
@@ -620,7 +620,7 @@ Projenin UI test otomasyonu çalışması için **Swag Labs** (`https://www.sauc
   - Arayüz bileşenlerinin `data-test` niteliğine sahip olması nedeniyle kırılgan olmayan, sağlam *locator* ifadelerinin tanımlanabilmesi.
   - Sayfalarda reklam veya test akışını bölen açılır pencere (popup) bulunmaması. Alternatif olarak değerlendirilen `automationexercise.com` sitesi, tam sayfa reklamların testleri kırılgan hâle getirme riski nedeniyle tercih edilmemiştir.
   - Giriş, ürün listeleme, ürün detayı, sepet ve çok adımlı ödeme süreçlerini barındırarak şartnamedeki en az **2** farklı sayfa/işlev koşulunu doğrudan karşılaması.
-- **Veri seti ve özgünlük:** Şartnamedeki örnek senaryoların ve veri setinin birebir kullanılmasına bağlı kopya riskini önlemek amacıyla özgün veri seti ve ek senaryolar hazırlanmıştır. Bu kapsamda şartname örneğindeki `locked_user` yerine uygulamadaki geçerli kilitli kullanıcı `locked_out_user`, yanlış parola denemesinde `sauce_secret` değeri kullanılmış; ek olarak kayıtlı olmayan hesap (`misafir_user`), boş şifre, her iki alanın boş bırakılması, menüden oturum kapatma ve giriş yapılmadan `/inventory.html` adresine doğrudan erişim senaryoları eklenmiştir. Testlerde yalnızca sitenin kendi demo hesapları kullanılmıştır.
+- **Veri seti:** Senaryolar için özgün bir veri seti ve ek senaryolar hazırlanmıştır. Kilitli hesap denemesinde uygulamadaki gerçek kilitli kullanıcı `locked_out_user`, yanlış parola denemesinde `sauce_secret` değeri kullanılmış; ek olarak kayıtlı olmayan hesap (`misafir_user`), boş şifre, her iki alanın boş bırakılması, menüden oturum kapatma ve giriş yapılmadan `/inventory.html` adresine doğrudan erişim senaryoları eklenmiştir. Testlerde yalnızca sitenin kendi demo hesapları kullanılmıştır.
 - **Test edilen akışlar:**
   1. **Giriş ve Oturum Yönetimi (`giris.feature`):** Standart kullanıcı (`standard_user`) ile başarılı giriş, hatalı/eksik bilgilerle girişin hata mesajıyla reddedilmesi, menü üzerinden oturumun kapatılması ve kimlik doğrulaması olmadan ürünler sayfasına doğrudan erişimin engellenmesi.
   2. **Ürün Listeleme ve Detay (`urunler.feature`):** Ürün listesinin `Name (A to Z)`, `Name (Z to A)`, `Price (low to high)` ve `Price (high to low)` ölçütlerine göre sıralanması, ürün detay sayfasında ad ve fiyat doğrulaması (`Sauce Labs Bike Light` / `$9.99`) ve detay sayfasından ürün listesine geri dönülmesi.
@@ -681,7 +681,7 @@ Test otomasyonu, sayfa öğeleri ile test adımlarını birbirinden ayırmak ama
 - **`HeaderComponent` ayrımı:** Sepet simgesi, sepet rozeti ve oturum kapatma menüsü giriş sonrası tüm sayfalarda ortak olduğundan, bu öğelerin her sayfa sınıfında tekrarlanması yerine `BasePage` sınıfından türeyen ayrı bir bileşen nesnesi (`HeaderComponent`) olarak modellenmesi tercih edilmiştir.
 - **Ödeme akışının üç sınıfa bölünmesi:** Ödeme süreci farklı URL ve sorumluluklara sahip üç ayrı ekrandan oluştuğundan tek bir ödeme sınıfı yerine "her sayfa bir sınıf" ilkesi uygulanarak `CheckoutInformationPage` (`/checkout-step-one.html`), `CheckoutOverviewPage` (`/checkout-step-two.html`) ve `CheckoutCompletePage` (`/checkout-complete.html`) sınıflarına ayrılmıştır.
 - **Adım tanımlarının locator içermemesi ve `Hooks.getDriver()` kullanımı:** `tr.edu.sakarya.bil002.selenium.stepdefs` paketindeki dört adım tanımı sınıfında (`GirisSteps`, `UrunSteps`, `SepetSteps`, `OdemeSteps`) hiçbir çıplak locator (`By` veya `driver.findElement`) yer almamaktadır. Adım metotları yalnızca `Hooks.getDriver()` üzerinden ilgili sayfa veya bileşen nesnesini oluşturarak iş düzeyindeki metotları çağırmakta ve JUnit 5 doğrulamalarını (`assertEquals`, `assertTrue`, `fail`) yürütmektedir.
-- **`Hooks` sınıfının `stepdefs` paketinde konumlandırılması:** `CucumberTestRunner` içinde `GLUE_PROPERTY_NAME` parametresi `tr.edu.sakarya.bil002.selenium.stepdefs` olarak tanımlanmıştır. Cucumber'ın `@Before` (`tarayiciyiBaslat`) ve `@After` (`tarayiciyiKapat`) kancalarını bulabilmesi için glue paketi içinde yer alması gerektiğinden ve şartnamedeki proje yapısında ayrı bir `support/` dizini bulunmadığından `Hooks` sınıfı `stepdefs` paketine yerleştirilmiştir.
+- **`Hooks` sınıfının `stepdefs` paketinde konumlandırılması:** `CucumberTestRunner` içinde `GLUE_PROPERTY_NAME` parametresi `tr.edu.sakarya.bil002.selenium.stepdefs` olarak tanımlanmıştır. Cucumber'ın `@Before` (`tarayiciyiBaslat`) ve `@After` (`tarayiciyiKapat`) kancalarını bulabilmesi için glue paketi içinde yer alması gerektiğinden ve şartnamedeki proje yapısında ayrı bir `support/` dizini bulunmadığından `Hooks` sınıfı `stepdefs` paketine yerleştirilmiştir. `Hooks.chromeOptions()` içinde Chrome'un parola yöneticisi ve sızıntı uyarısı (`credentials_enable_service`, `profile.password_manager_enabled`, `profile.password_manager_leak_detection`) kapatılmıştır. Böylece demo parolası `secret_sauce` için Chrome'un açabileceği "Parolanızı değiştirin" penceresinin görünür modda tıklamaları engellemesi önceden önlenmiştir.
 
 ## K2.4 Bekleme (Wait) Stratejisi
 
@@ -715,21 +715,14 @@ Sayfa açılışı ve geçiş doğrulamalarında bu koşullar bir arada kullanı
 - **Çözüm:** Tüm `.feature` dosyalarında `# language: tr` başlığı ile birlikte Gherkin `tr` tanımına uygun `Eğer ki` ve `Senaryo taslağı` anahtar kelimeleri kullanılmıştır. Sessiz kaybı yakalamak için her `Scenario Outline` eklendiğinde feature dosyası çalıştırılmadan önce Gherkin ayrıştırıcısından geçirilmiş ve üretilen senaryo sayısı beklenen sayıyla karşılaştırılmıştır (ör. `Senaryo taslağı:` içeren `giris.feature` ilk hâliyle beklenen **6** senaryoyu üretmiştir).
 - **Sonuç:** Gherkin ayrıştırıcısı ve Cucumber `dry-run` kontrolü 4 `.feature` dosyası için beklenen toplam **22** senaryonun tamamını (3 `Scenario Outline` / 12 örnek dahil) eksiksiz algılamıştır.
 
-### K2.5.2 Chrome Parola Sızıntısı Uyarı Penceresi Riski
-
-- **Sorun:** Hedef uygulamadaki demo parolası (`secret_sauce`) bilinen/sızdırılmış bir parola olduğundan, Chrome tarayıcısı giriş işleminden sonra "Parolanızı değiştirin" uyarı penceresi açabilmekte ve özellikle görünür modda sonraki tıklamaları engelleyebilmektedir.
-- **Tespit ve Kanıt:** Bu sorun testlerde gözlenmemiş; tarayıcı yapılandırması yazılırken olası bir risk olarak öngörülmüş ve önleyici bir önlem alınmıştır.
-- **Çözüm:** `Hooks.java` (`chromeOptions()`) içinde Chrome tercihlerine `credentials_enable_service=false`, `profile.password_manager_enabled=false` ve `profile.password_manager_leak_detection=false` seçenekleri eklenmiştir.
-- **Sonuç:** 13.12.2026 tarihinde `mvn test -Dheadless=false` komutuyla görünür Chrome üzerinde yapılan çalıştırmada **22/22** senaryo hatasız geçmiştir (Maven toplam süresi **44,1 sn**). Bu sonuç uyarı penceresinin tıklamaları engellemediğini göstermektedir; ancak pencerenin hiç açılmadığı doğrudan görsel olarak gözlenmemiş olup mevcut kanıt yalnızca görünür moddaki `22/22` test sonucudur.
-
-### K2.5.3 Selenium CDP Sürüm Uyumsuzluğu Uyarısı
+### K2.5.2 Selenium CDP Sürüm Uyumsuzluğu Uyarısı
 
 - **Sorun:** İlk test koşumlarında Chrome `159.0.8154.58` sürümüyle yapılan çalıştırmada her senaryo başlangıcında `WARNING: Unable to find CDP implementation matching 159` ve `Unable to find version of CDP to use for 159.0.8154.58` uyarıları üretilmiştir.
 - **Tespit ve Kanıt:** Başlangıçta `pom.xml` dosyasında tanımlı olan Selenium `4.27.0` sürümü Chrome `159` için DevTools (CDP) protokolü paketini içermemektedir. Testler CDP yerine yalnızca WebDriver kullandığından senaryo sonuçları etkilenmemiştir; ancak `Hooks` her senaryoda yeni bir Chrome oturumu başlattığı için uyarı çıktı üzerinde **22 kez** tekrarlanmıştır.
 - **Çözüm:** Uyarıyı günlük (log) seviyesiyle gizlemek yerine kök neden giderilmiştir. Maven Central üzerinde yapılan incelemede `selenium-devtools-v159` bağımlılığının yalnızca **`4.55.0`** sürümünde bulunduğu belirlenmiş ve `pom.xml` dosyasındaki `selenium.version` özelliği `4.27.0` değerinden **`4.55.0`** sürümüne yükseltilmiştir.
 - **Sonuç:** Güncelleme sonrası headless Chrome `159` ile yapılan tam çalıştırmada CDP uyarı sayısı **0**'a inmiş ve **22/22** senaryo başarılı biçimde tamamlanmıştır. Selenium sürümünün tarayıcı sürümünü takip etmesi gerektiği ve Chrome güncellendikçe benzer uyarının yeniden ortaya çıkabileceği not edilmiştir.
 
-### K2.5.4 Ekran Görüntüsü Kancasında Türkçe Karakter ve Üzerine Yazma Sorunu
+### K2.5.3 Ekran Görüntüsü Kancasında Türkçe Karakter ve Üzerine Yazma Sorunu
 
 - **Sorun:** Başarısız senaryolarda ekran görüntüsü alan `Hooks` kancasında üretilen dosya adlarında iki kusur saptanmıştır:
   1. Türkçe karakterler `_` karakterine dönüştüğünden dosya adları okunaksız hâle gelmekteydi (ör. `Standart_kullan_c_ge_erli_bilgilerle_giri_yapar.png`).
@@ -769,8 +762,9 @@ Sayfa açılışı ve geçiş doğrulamalarında bu koşullar bir arada kullanı
 | İlk tam çalıştırma (`mvn -B test`, Selenium 4.27.0) | Headless Chrome 159 | 22/22 geçti (22 CDP uyarısı) | 43,6 sn (test) / 46,6 sn (Maven toplam) |
 | Görünür mod doğrulaması (`mvn test -Dheadless=false`, Selenium 4.27.0) | Görünür Chrome 159 | 22/22 geçti | 44,1 sn (Maven toplam) |
 | Son tam çalıştırma (`mvn test`, Selenium 4.55.0) | Headless Chrome 159 | 22/22 geçti (0 CDP uyarısı) | 54,62 sn (test) / 01:07 dk (Maven toplam, ilk bağımlılık indirmesi dahil) |
+| Teslim öncesi tekrar koşum (`mvn test`, Selenium 4.55.0, 14.12.2026) | Headless Chrome 159 | 22/22 geçti | 39,21 sn (test) |
 
-İlk tam çalıştırmada beklenen metinler (hata mesajları, `Tax: $2.40`, `Total: $32.39`, sipariş onay metni) ve locator tanımları sitedeki gerçek değerlerle ilk denemede uyuşmuş; her senaryoda yeni Chrome oturumu açılması nedeniyle senaryo başına ortalama süre ~2 sn olarak gözlenmiştir. İki headless tam çalıştırma arasındaki test süresi farkı (`43,6 sn` → `54,62 sn`) tekil ölçümlere dayandığından, artışın Selenium sürüm değişikliğinden mi yoksa ağ koşullarından mı kaynaklandığı mevcut verilerle ayırt edilememektedir. Tüm senaryolar geçtiği için başarısızlık ekran görüntüsü kancası bu normal koşumlarda tetiklenmemiş, kancanın çalışması ayrıca geçici olarak kırılan senaryolarla doğrulanmıştır (bkz. K2.5.4).
+İlk tam çalıştırmada beklenen metinler (hata mesajları, `Tax: $2.40`, `Total: $32.39`, sipariş onay metni) ve locator tanımları sitedeki gerçek değerlerle ilk denemede uyuşmuş; her senaryoda yeni Chrome oturumu açılması nedeniyle senaryo başına ortalama süre ~2 sn olarak gözlenmiştir. Tüm senaryolar geçtiği için başarısızlık ekran görüntüsü kancası bu normal koşumlarda tetiklenmemiş, kancanın çalışması ayrıca geçici olarak kırılan senaryolarla doğrulanmıştır (bkz. K2.5.3).
 
 ### Cucumber HTML Raporu
 

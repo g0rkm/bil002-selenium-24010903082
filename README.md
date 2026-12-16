@@ -12,7 +12,7 @@ Toplam **4 feature dosyasında 22 senaryo** bulunur. Üç özellikteki **Scenari
 
 - `giris.feature` — **8 senaryo**: geçerli bilgilerle giriş, hatalı veya eksik bilgilerle girişin reddedilmesi, oturumu kapatma ve giriş yapmadan ürünler sayfasına erişimin engellenmesi. Hatalı giriş senaryosu bir Scenario Outline ve beş örnek içerir.
 - `urunler.feature` — **6 senaryo**: ürünleri dört farklı ölçüte göre sıralama, ürün adı ve fiyatını görüntüleme, ürün detayından listeye dönme. Sıralama senaryosu bir Scenario Outline ve dört örnek içerir.
-- `sepet.feature` — **3 senaryo**: ürünleri sepete ekleme, sepetten çıkarma ve sepet göstergesinin doğru güncellenmesi.
+- `sepet.feature` — **3 senaryo**: ürünleri sepete ekleme, sepetten çıkarma ve sepet rozetinin doğru güncellenmesi.
 - `odeme.feature` — **5 senaryo**: eksik teslimat bilgileriyle devam edilememesi, siparişin tamamlanması ve ödeme adımından sepete dönme. Eksik bilgi senaryosu bir Scenario Outline ve üç örnek içerir.
 
 Son doğrulanmış çalıştırmada **22/22 senaryo geçti**.

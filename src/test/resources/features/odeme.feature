@@ -17,13 +17,13 @@
     Ve ödeme bilgileri sayfasında kalmalıyım
 
     Örnekler:
-      | eksik_alan | ad   | soyad  | posta_kodu | hata_mesaji                    |
-      | ad         |      | Yılmaz | 54050      | Error: First Name is required  |
-      | soyad      | Ayşe |        | 54050      | Error: Last Name is required   |
-      | posta kodu | Ayşe | Yılmaz |            | Error: Postal Code is required |
+      | eksik_alan | ad     | soyad | posta_kodu | hata_mesaji                    |
+      | ad         |        | Mutlu | 54050      | Error: First Name is required  |
+      | soyad      | Görkem |       | 54050      | Error: Last Name is required   |
+      | posta kodu | Görkem | Mutlu |            | Error: Postal Code is required |
 
   Senaryo: Geçerli bilgilerle sipariş uçtan uca tamamlanır
-    Eğer ki ad "Ayşe", soyad "Yılmaz" ve posta kodu "54050" girip devam edersem
+    Eğer ki ad "Görkem", soyad "Mutlu" ve posta kodu "54050" girip devam edersem
     O zaman sipariş özetinde ara toplam "Item total: $29.99" olmalı
     Ve sipariş özetinde vergi "Tax: $2.40" olmalı
     Ve sipariş özetinde genel toplam "Total: $32.39" olmalı

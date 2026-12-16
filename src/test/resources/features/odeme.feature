@@ -29,7 +29,7 @@
     Ve sipariş özetinde genel toplam "Total: $32.39" olmalı
     Eğer ki siparişi tamamlarsam
     O zaman "Thank you for your order!" onay mesajını görmeliyim
-    Ve sepet simgesi görünmemeli
+    Ve sepet rozeti görünmemeli
 
   Senaryo: Ödeme bilgileri adımından vazgeçilince sepete dönülür
     Eğer ki ödeme bilgileri adımında vazgeçersem

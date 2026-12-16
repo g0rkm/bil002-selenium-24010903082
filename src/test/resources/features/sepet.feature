@@ -12,7 +12,7 @@
     Eğer ki şu ürünleri sepete eklersem:
       | Sauce Labs Backpack   |
       | Sauce Labs Bike Light |
-    O zaman sepet simgesinde "2" görünmeli
+    O zaman sepet rozetinde "2" görünmeli
     Ve sepete gittiğimde yalnızca şu ürünleri görmeliyim:
       | Sauce Labs Backpack   |
       | Sauce Labs Bike Light |
@@ -24,11 +24,11 @@
     Eğer ki sepet sayfasında "Sauce Labs Backpack" ürününü çıkarırsam
     O zaman sepette yalnızca şu ürünler kalmalı:
       | Sauce Labs Onesie |
-    Ve sepet simgesinde "1" görünmeli
+    Ve sepet rozetinde "1" görünmeli
 
   Senaryo: Sepetteki tek ürün ürünler sayfasından çıkarılınca sepet boşalır
     Diyelim ki sepette şu ürünler var:
       | Sauce Labs Bolt T-Shirt |
     Eğer ki ürünler sayfasında "Sauce Labs Bolt T-Shirt" ürününü sepetten çıkarırsam
-    O zaman sepet simgesi görünmemeli
+    O zaman sepet rozeti görünmemeli
     Ve "Sauce Labs Bolt T-Shirt" ürününün düğmesi "Add to cart" olmalı

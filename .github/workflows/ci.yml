@@ -43,7 +43,11 @@ jobs:
               echo "Surefire raporu üretilemedi (derleme veya tarayıcı başlatma hatası olabilir)."
             fi
             echo
-            echo "Cucumber HTML raporu, bu çalışmanın **Artifacts** bölümünde \`cucumber-raporu\` adıyla indirilebilir."
+            if [ -f target/cucumber-reports/cucumber.html ]; then
+              echo "Cucumber HTML raporu, bu çalışmanın **Artifacts** bölümünde \`cucumber-raporu\` adıyla indirilebilir."
+            else
+              echo "Cucumber HTML raporu oluşturulmadı; \`cucumber-raporu\` artifact'ı yüklenmeyecek."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Cucumber HTML raporunu yükle

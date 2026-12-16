@@ -36,15 +36,16 @@ public class SepetSteps {
         new InventoryPage(Hooks.getDriver()).removeFromCart(urun);
     }
 
-    @Ozaman("sepet simgesinde {string} görünmeli")
-    public void sepetSimgesindeGorunmeli(String beklenenSayi) {
+    @Ozaman("sepet rozetinde {string} görünmeli")
+    public void sepetRozetindeGorunmeli(String beklenenSayi) {
         assertEquals(beklenenSayi, new HeaderComponent(Hooks.getDriver()).getCartBadgeText());
     }
 
-    @Ozaman("sepet simgesi görünmemeli")
-    public void sepetSimgesiGorunmemeli() {
+    /** Sepet simgesi (bağlantı) sayfada kalır; boş sepette yalnızca ürün sayısı rozeti kaybolur. */
+    @Ozaman("sepet rozeti görünmemeli")
+    public void sepetRozetiGorunmemeli() {
         assertTrue(new HeaderComponent(Hooks.getDriver()).isCartBadgeGone(),
-                "Sepet boş olmasına rağmen sepet simgesinde sayı görünüyor.");
+                "Sepet boş olmasına rağmen sepet rozetinde ürün sayısı görünüyor.");
     }
 
     @Ve("sepete gittiğimde yalnızca şu ürünleri görmeliyim:")
